@@ -12,6 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 BACKEND_ROOT = REPO_ROOT / "backend"
 
 DATA_DIR = Path(os.environ.get("RETINA_DATA_DIR", REPO_ROOT / "data"))
+ASSETS_DIR = BACKEND_ROOT / "assets"
 DATASET_DIR = DATA_DIR / "datasets" / "idrid"
 DATASET_RAW_DIR = DATASET_DIR / "raw"
 DATASET_PROCESSED_DIR = DATASET_DIR / "processed"
@@ -20,8 +21,10 @@ DATASET_CACHE_DIR = DATASET_DIR / "cache"  # preprocessed uint8 tensors per inpu
 CROSSVAL_DIR = DATA_DIR / "results" / "crossval"
 PYLIBS_DIR = DATA_DIR / "pylibs"  # optional extra site-packages (pyarrow for data prep)
 
-CHECKPOINT_PATH = Path(
-    os.environ.get("RETINA_CHECKPOINT", DATA_DIR / "checkpoints" / "retinavision_effnet_b0.pt")
+_local_checkpoint = DATA_DIR / "checkpoints" / "retinavision_effnet_b0.pt"
+_bundled_checkpoint = ASSETS_DIR / "models" / "retinavision_effnet_b0.pt"
+CHECKPOINT_PATH = Path(os.environ["RETINA_CHECKPOINT"]) if "RETINA_CHECKPOINT" in os.environ else (
+    _local_checkpoint if _local_checkpoint.exists() else _bundled_checkpoint
 )
 RESULTS_DIR = DATA_DIR / "results"
 EVALUATION_PATH = RESULTS_DIR / "evaluation.json"
@@ -35,7 +38,6 @@ os.environ.setdefault("TRITON_CACHE_DIR", str(DATA_DIR / "triton_cache"))
 # Pretrained-weight downloads (torchvision) go to the data disk as well.
 os.environ.setdefault("TORCH_HOME", str(DATA_DIR / "torch_home"))
 
-ASSETS_DIR = BACKEND_ROOT / "assets"
 SAMPLES_DIR = ASSETS_DIR / "samples"
 SAMPLES_INDEX = SAMPLES_DIR / "samples.json"
 BENCHMARK_IMAGE_DIR = ASSETS_DIR / "benchmark"

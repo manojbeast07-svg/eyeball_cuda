@@ -56,6 +56,23 @@ data/  dataset · checkpoint · results/evaluation.json · results/benchmarks/*.
 
 All model and GPU work runs on a single compute thread. cuDNN/cuBLAS keep per-thread handles, so a fresh request thread pays ~150 ms on its first forward pass; one warmed thread keeps every reported latency representative and prevents requests and benchmarks from overlapping.
 
+## Run a downloaded copy
+
+The repository includes the trained 16 MB checkpoint needed for inference. A fresh checkout does not need the training datasets, cached tensors, or GPU build caches. If no local checkpoint exists under `data/checkpoints/`, the app loads the bundled `backend/assets/models/retinavision_effnet_b0.pt`. You can override this with `RETINA_CHECKPOINT`.
+
+Requirements: Python 3.10+, Node 20+, and PyTorch/TorchVision installed for your machine. CPU inference works without an NVIDIA GPU. CUDA acceleration and the custom CUDA kernel require a compatible NVIDIA setup; on machines without `nvcc`, set `RETINA_SKIP_KERNEL_BUILD=1`.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+# Install the PyTorch build that matches your OS and hardware from https://pytorch.org/get-started/locally/.
+pip install -r backend/requirements.txt
+npm --prefix frontend ci
+./dev.sh
+```
+
+Open <http://localhost:5173>. `dev.sh` uses `.venv` when present. The bundled checkpoint is covered by the non-commercial, attribution, and share-alike terms described under [Model and data](#model-and-data); the application is an educational prototype, not a medical device.
+
 ## Quick start (this machine)
 
 The dataset, trained checkpoint and results already exist under `data/` (a symlink to `/data/ubuntu/retinavision`, because the root disk is nearly full).
