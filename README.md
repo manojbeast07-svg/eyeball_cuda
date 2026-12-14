@@ -96,24 +96,14 @@ Requirements: Python 3.10+, Node 20+, and for GPU features an NVIDIA GPU with a 
 # 1. Python dependencies (install the CUDA build of PyTorch that matches your driver first)
 pip install -r backend/requirements.txt
 
-# 2. Dataset — IDRiD disease grading, CC BY 4.0 (parquet mirror on Hugging Face)
-mkdir -p data/datasets/idrid/raw && cd data/datasets/idrid/raw
-curl -L -o train.parquet https://huggingface.co/datasets/amin-nejad/idrid-disease-grading/resolve/main/data/train-00000-of-00001-d81b05cdbfbe95cd.parquet
-curl -L -o test.parquet  https://huggingface.co/datasets/amin-nejad/idrid-disease-grading/resolve/main/data/test-00000-of-00001-3eaaa0286c6f240e.parquet
-cd -
+# 2. Download IDRiD and DDR from their published sources.
+./download_data.sh
 
-# 3. Pretraining data — DDR grading set, CC BY-NC-SA 4.0 (~14 GB; mirror of https://github.com/nkicsl/DDR-dataset)
-pip install --target data/pylibs huggingface_hub
-PYTHONPATH=data/pylibs python -c "from huggingface_hub import snapshot_download as d; \
-  d('ctmedtech/DDR-dataset', repo_type='dataset', allow_patterns=['DR_grading/*'], local_dir='data/datasets/ddr/raw')"
+# 3. APTOS (optional, Kaggle; requires accepting its rules and configuring Kaggle CLI credentials).
+#    Fetch it directly with the downloader; the project does not mirror or redistribute it.
+./download_data.sh --with-aptos
 
-# 4. More training data — APTOS 2019 (Kaggle; non-commercial, no redistribution). Accept the rules at
-#    https://www.kaggle.com/competitions/aptos2019-blindness-detection/rules, put your API token in ~/.kaggle/access_token
-#    (newer KGAT_ tokens need Kaggle CLI 2.x, i.e. Python 3.11+), then (~10 GB download; only the graded photos are kept):
-uvx --python 3.12 kaggle competitions download -c aptos2019-blindness-detection -p data/datasets/aptos
-(cd data/datasets/aptos && unzip -q aptos2019-blindness-detection.zip train.csv 'train_images/*' && rm aptos2019-blindness-detection.zip)
-
-# 5. Prepare, pretrain, train, evaluate (run inside backend/)
+# 4. Prepare, pretrain, train, evaluate (run inside backend/)
 cd backend
 python -m scripts.prepare_data   # IDRiD: raw JPEGs, index of the official splits, bundled samples
 python -m scripts.prepare_ddr    # DDR: field-of-view crop + resize with the app's preprocessing (~10 min)
