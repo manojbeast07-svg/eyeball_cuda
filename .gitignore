@@ -1,0 +1,12 @@
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# Large artifacts: dataset, checkpoint, results and build cache live under data/ (or $RETINA_DATA_DIR)
+data
+*.log

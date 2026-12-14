@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ---------------------------------------------------------------------------
+   RetinaVisionAI design tokens (violet & white identity)
+   Chart colours were validated with the dataviz palette checks:
+   - ordinal GPU ladder  #8B5CF6 → #6D28D9 → #4C1D95 (monotone L, ≥2:1 light end)
+   - CPU baseline gray   #8E869C (3.5:1 on white)
+   - 2-series pair       #6D28D9 + #EB6834 (all checks pass, ≥3:1)
+   - 3-series            + #1BAF7A (contrast WARN → every chart ships a table view)
+--------------------------------------------------------------------------- */
+@theme {
+  --font-sans: "Inter Variable", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans Variable", "Inter Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --color-brand: #6d28d9;
+  --color-brand-deep: #4c1d95;
+  --color-brand-bright: #8b5cf6;
+  --color-lavender: #f3eeff;
+  --color-canvas: #faf8ff;
+  --color-ink: #1f1635;
+  --color-muted: #716782;
+  --color-line: #e8e1f2;
+  --color-line-strong: #d9cfea;
+
+  --color-success: #15803d;
+  --color-success-soft: #ecfdf3;
+  --color-warning: #b45309;
+  --color-warning-soft: #fff8eb;
+  --color-danger: #b91c1c;
+  --color-danger-soft: #fef2f2;
+
+  --color-cpu: #8e869c;
+  --color-gpu-fp32: #8b5cf6;
+  --color-gpu-fp16: #6d28d9;
+  --color-gpu-graphs: #4c1d95;
+  --color-series-orange: #eb6834;
+  --color-series-aqua: #1baf7a;
+
+  --shadow-card: 0 1px 2px rgb(31 22 53 / 0.04), 0 10px 30px -18px rgb(76 29 149 / 0.25);
+  --shadow-float: 0 2px 6px rgb(31 22 53 / 0.06), 0 24px 48px -24px rgb(76 29 149 / 0.35);
+
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+
+  /* Scan sweep (components/ui/ScanSweep.tsx): a line crosses its box top to bottom in 1.8 s, fading in and out at the edges. */
+  --animate-scan-sweep: scan-sweep 1.8s linear infinite;
+  @keyframes scan-sweep {
+    0% {
+      transform: translateY(-2%);
+      opacity: 0;
+    }
+    8%,
+    92% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100%);
+      opacity: 0;
+    }
+  }
+
+  --animate-indeterminate: indeterminate 1.4s ease-in-out infinite;
+  @keyframes indeterminate {
+    0% {
+      transform: translateX(-100%);
+    }
+    100% {
+      transform: translateX(300%);
+    }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  ::selection {
+    background: #ddd6fe;
+    color: var(--color-ink);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-brand);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  [id] {
+    scroll-margin-top: 88px;
+  }
+  /* Pages with a sticky stage tracker / step navigator: the page's scroll padding keeps focused controls and
+     anchor targets out from under it; section headings add a little more so their eyebrow shows too. */
+  @media (min-width: 768px) {
+    html:has(.below-sticky-tracker) {
+      scroll-padding-top: 184px;
+    }
+    .below-sticky-tracker [id] {
+      scroll-margin-top: 30px;
+    }
+    html:has(.below-sticky-guide) {
+      scroll-padding-top: 96px;
+    }
+    .below-sticky-guide [id] {
+      scroll-margin-top: 44px;
+    }
+  }
+}
+
+@utility tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@utility card {
+  /* Cards are usually grid/flex items: never let wide content (tables) force the track wider. */
+  min-width: 0;
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-card);
+}
+
+@utility eyebrow {
+  font-size: 0.75rem;
+  line-height: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+@utility dotted-bg {
+  background-image: radial-gradient(rgb(109 40 217 / 0.13) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility checker-bg {
+  background-color: #1f1635;
+  background-image:
+    linear-gradient(45deg, rgb(255 255 255 / 0.04) 25%, transparent 25%),
+    linear-gradient(-45deg, rgb(255 255 255 / 0.04) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgb(255 255 255 / 0.04) 75%),
+    linear-gradient(-45deg, transparent 75%, rgb(255 255 255 / 0.04) 75%);
+  background-size: 16px 16px;
+  background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+}
+
+/* Range input styled in the brand colours (used by opacity & comparison sliders). */
+input[type="range"].range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 24px;
+  background: transparent;
+  cursor: pointer;
+}
+input[type="range"].range::-webkit-slider-runnable-track {
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(to right, var(--color-brand) var(--fill, 50%), var(--color-line) var(--fill, 50%));
+}
+input[type="range"].range::-moz-range-track {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-line);
+}
+input[type="range"].range::-moz-range-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--color-brand);
+}
+input[type="range"].range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -7px;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand);
+  box-shadow: 0 2px 6px rgb(76 29 149 / 0.25);
+}
+input[type="range"].range::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  background: #fff;
+  border: 2px solid var(--color-brand);
+}
+input[type="range"].range:focus-visible {
+  outline: none;
+}
+input[type="range"].range:focus-visible::-webkit-slider-thumb {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+input[type="range"].range:focus-visible::-moz-range-thumb {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
+
+/* Recharts: keep focus rings off the SVG surface (the chart cards carry the table view). */
+.recharts-wrapper svg:focus,
+.recharts-surface:focus {
+  outline: none;
+}

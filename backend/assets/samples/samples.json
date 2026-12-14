@@ -1,0 +1,67 @@
+{
+ "license": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+ "citation": "Prasanna Porwal, Samiksha Pachade, Ravi Kamble, Manesh Kokare, Girish Deshmukh, Vivek Sahasrabuddhe, Fabrice Meriaudeau. Indian Diabetic Retinopathy Image Dataset (IDRiD). IEEE Dataport, 2018. doi:10.21227/H25W98",
+ "source": "https://ieee-dataport.org/open-access/indian-diabetic-retinopathy-image-dataset-idrid",
+ "samples": [
+  {
+   "id": "idrid_029",
+   "file": "IDRiD_029.jpg",
+   "title": "IDRiD test image 029",
+   "ground_truth": 0,
+   "ground_truth_name": "No DR",
+   "width": 1600,
+   "height": 1063,
+   "original_width": 4288,
+   "original_height": 2848,
+   "note": "Held-out IDRiD test-set image (not used for training), downscaled to 1600 px."
+  },
+  {
+   "id": "idrid_063",
+   "file": "IDRiD_063.jpg",
+   "title": "IDRiD test image 063",
+   "ground_truth": 1,
+   "ground_truth_name": "Mild NPDR",
+   "width": 1600,
+   "height": 1063,
+   "original_width": 4288,
+   "original_height": 2848,
+   "note": "Held-out IDRiD test-set image (not used for training), downscaled to 1600 px."
+  },
+  {
+   "id": "idrid_008",
+   "file": "IDRiD_008.jpg",
+   "title": "IDRiD test image 008",
+   "ground_truth": 2,
+   "ground_truth_name": "Moderate NPDR",
+   "width": 1600,
+   "height": 1063,
+   "original_width": 4288,
+   "original_height": 2848,
+   "note": "Held-out IDRiD test-set image (not used for training), downscaled to 1600 px."
+  },
+  {
+   "id": "idrid_006",
+   "file": "IDRiD_006.jpg",
+   "title": "IDRiD test image 006",
+   "ground_truth": 3,
+   "ground_truth_name": "Severe NPDR",
+   "width": 1600,
+   "height": 1063,
+   "original_width": 4288,
+   "original_height": 2848,
+   "note": "Held-out IDRiD test-set image (not used for training), downscaled to 1600 px."
+  },
+  {
+   "id": "idrid_001",
+   "file": "IDRiD_001.jpg",
+   "title": "IDRiD test image 001",
+   "ground_truth": 4,
+   "ground_truth_name": "Proliferative DR",
+   "width": 1600,
+   "height": 1063,
+   "original_width": 4288,
+   "original_height": 2848,
+   "note": "Held-out IDRiD test-set image (not used for training), downscaled to 1600 px."
+  }
+ ]
+}

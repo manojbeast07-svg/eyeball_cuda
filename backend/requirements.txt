@@ -1,0 +1,16 @@
+# Install PyTorch first, matching your NVIDIA driver (see https://pytorch.org), e.g.:
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# Tested with: torch 2.13.0+cu126, torchvision 0.28.0, fastapi 0.141.1, uvicorn 0.52.4, Python 3.10.
+torch>=2.4
+torchvision>=0.19
+fastapi>=0.110
+uvicorn>=0.29
+python-multipart>=0.0.9
+pillow>=10.0
+numpy>=1.24
+ninja>=1.11                     # JIT compilation of the custom CUDA kernel (also needs nvcc / CUDA toolkit)
+opencv-python-headless>=4.8     # optional: "optimized CPU" baseline in the preprocessing benchmark
+nvidia-ml-py>=12                # optional: GPU telemetry (utilization, power, clocks) in the GPU Lab; already installed here
+pyarrow>=14                     # data preparation only (reads the IDRiD parquet files)
+pytest>=8                       # tests
+httpx>=0.27                     # FastAPI TestClient
